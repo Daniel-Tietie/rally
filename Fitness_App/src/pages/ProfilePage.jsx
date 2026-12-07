@@ -3,7 +3,7 @@ import Icon from '../components/Icon'
 import { Avatar } from '../components/Avatar'
 import { getProfile, setUserSports, updateProfile, verifyIdentityMock } from '../services/api'
 import { fetchActivityHistory, removeAvatar, uploadAvatar } from '../services/activityService'
-import { formatDate, sportColors, sportIcon } from '../utils/constants'
+import { formatDate, sportTone, sportIcon } from '../utils/constants'
 import EmergencyContacts from '../components/EmergencyContacts'
 import PrivateDetails from '../components/PrivateDetails'
 import { reliabilityLevel, useReliability } from '../components/Reliability'
@@ -267,7 +267,7 @@ export default function ProfilePage({ session, data, notify, openEvent }) {
           <div className="history">
             {history.map((h) => (
               <article key={h.id} className="history-item" onClick={() => openEvent(h.id)}>
-                <div className="ecard-icon" style={{ background: sportColors(h.sport)[0] }}>{sportIcon(h.sport)}</div>
+                <div className="ecard-icon" style={{ background: sportTone(h.sport) }}>{sportIcon(h.sport)}</div>
                 <div>
                   <div className="history-top">
                     <h4>{h.title}</h4>

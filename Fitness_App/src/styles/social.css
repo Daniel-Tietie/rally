@@ -46,7 +46,7 @@
 
 .card.verify-card {
   display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px 20px;
-  background: var(--yellow-soft); border: 1.5px solid var(--outline);
+  background: var(--yellow-soft); border: 1px solid var(--line);
 }
 .verify-card > div { flex: 1; min-width: 220px; }
 .verify-card h3 { font-size: 1rem; margin-bottom: 4px; }
@@ -74,8 +74,8 @@
   display: inline-flex; align-items: center; gap: 3px; font-size: 0.68rem !important; font-weight: 700;
   color: var(--green) !important; background: var(--green-soft); padding: 1px 7px; border-radius: 999px;
 }
-.pill-host { background: var(--yellow); color: var(--ink); border: 1.5px solid var(--outline); }
-.people .host-row { border: 1.5px solid var(--outline); }
+.pill-host { background: var(--yellow); color: var(--ink); border: 1px solid var(--line); }
+.people .host-row { border: 1px solid var(--line); }
 
 /* ---------- Activity history (profile) ---------- */
 .history { display: flex; flex-direction: column; gap: 10px; }
@@ -101,7 +101,7 @@
 }
 .notif {
   position: relative; display: flex; gap: 12px; align-items: flex-start;
-  background: var(--surface); border: 1.5px solid var(--outline); border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
   padding: 14px 14px 14px 14px; box-shadow: var(--shadow-lg); animation: slide-up 0.25s ease;
 }
 .notif-icon { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; }

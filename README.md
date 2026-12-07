@@ -106,8 +106,8 @@ Rally covers the whole journey:
 
 1. **Install**
    ```bash
-   git clone https://github.com/Daniel-Tietie/MLH_Event_App.git
-   cd MLH_Event_App/Fitness_App
+   git clone https://github.com/Daniel-Tietie/rally.git
+   cd rally/Fitness_App
    npm install
    ```
 2. **Environment:** copy `.env.example` to `.env` and fill it in:

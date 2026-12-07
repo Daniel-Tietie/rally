@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { signIn, signUp } from '../services/authService'
-import { APP_NAME, TAGLINE, GENDER_OPTIONS, adultCutoff } from '../utils/constants'
+import { APP_NAME, TAGLINE, GENDER_OPTIONS, adultCutoff, sportTone } from '../utils/constants'
 import SportIcon from '../components/SportIcon'
 import Icon from '../components/Icon'
 import '../styles/auth.css'
 
 const SHOWCASE = [
-  { name: 'Cycling', count: '12 rides', a: '#fde9a9', b: '#cfdcff' },
-  { name: 'Basketball', count: '8 games', a: '#f8cfdc', b: '#fde0c8' },
-  { name: 'Hiking', count: '5 trails', a: '#cdeedd', b: '#cfdcff' },
-  { name: 'Tennis', count: '9 matches', a: '#dcd3ff', b: '#f8cfdc' },
+  { name: 'Volleyball', count: 'Pickup games' },
+  { name: 'Basketball', count: 'Full court runs' },
+  { name: 'Running', count: 'Group runs' },
+  { name: 'Soccer', count: 'Indoor games' },
 ]
 
 export default function AuthPage() {
@@ -45,17 +45,13 @@ export default function AuthPage() {
         </div>
         <h1>{TAGLINE}</h1>
         <p className="auth-sub">
-          Find people nearby to run, ride, and play with, whether you're a weekend jogger or an ex-D1 athlete.
+          Find people nearby to run, ride, and play with, whether you're new to a sport or played varsity.
         </p>
 
         <div className="showcase">
           {SHOWCASE.map((s) => (
             <div key={s.name} className="tile">
-              <span className="tile-art">
-                <span className="blob blob-a" style={{ background: s.a }} />
-                <span className="blob blob-b" style={{ background: s.b }} />
-                <span className="tile-emoji"><SportIcon name={s.name} /></span>
-              </span>
+              <span className="tile-art" style={{ background: sportTone(s.name) }}><SportIcon name={s.name} /></span>
               <strong>{s.name}</strong>
               <small>{s.count}</small>
             </div>

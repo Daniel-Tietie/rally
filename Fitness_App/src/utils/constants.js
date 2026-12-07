@@ -13,7 +13,24 @@ export const sportIcon = (name = '') => createElement(SportIcon, { name })
 // icon for an event, same as its sport
 export const eventIcon = (a) => sportIcon(a?.sport?.name)
 
-// Pastel pairs used for sport tiles and event icons
+// bold colour for each sport, used on event covers and icons
+const TONES = {
+  volleyball: '#e0862f', basketball: '#d9532c', soccer: '#1e8657', football: '#1e8657',
+  'flag football': '#a35b2a', running: '#2d6ad8', 'trail running': '#2f7d6b', hiking: '#3c7a4b',
+  walking: '#5b8a63', pickleball: '#6f9a26', tennis: '#a8961f', badminton: '#7547d6',
+  'ultimate frisbee': '#11928a', cycling: '#c9446f', swimming: '#1c7fbf', yoga: '#9a4f86',
+  'table tennis': '#c43f3f', squash: '#4757c9', 'gym workout': '#3a3f4b', climbing: '#8a5a3c',
+}
+const TONE_FALLBACK = ['#6b3ff2', '#d9532c', '#1e8657', '#2d6ad8', '#e0862f', '#11928a']
+export function sportTone(name = '') {
+  const k = name.toLowerCase()
+  if (TONES[k]) return TONES[k]
+  let h = 0
+  for (const c of k) h = (h * 31 + c.charCodeAt(0)) >>> 0
+  return TONE_FALLBACK[h % TONE_FALLBACK.length]
+}
+
+// Pastel pairs used for avatars
 const PASTELS = [
   ['#fde9a9', '#cfdcff'],
   ['#f8cfdc', '#fde0c8'],

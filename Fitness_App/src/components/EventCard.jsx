@@ -1,10 +1,10 @@
 import { AvatarStack } from './Avatar'
-import { activePeople, eventPhase, formatDate, formatTime, sportColors, sportIcon, spotsLeft, eligibilityTags, eventIcon } from '../utils/constants'
+import { activePeople, eventPhase, formatDate, formatTime, sportTone, sportIcon, spotsLeft, eligibilityTags, eventIcon } from '../utils/constants'
 
 // Compact event row (like the calendar list items in the reference design)
 export default function EventCard({ activity: a, onOpen, distance, role }) {
   const sport = a.sport?.name || 'Sport'
-  const [bg] = sportColors(sport)
+  const bg = sportTone(sport)
   const people = activePeople(a)
   const left = spotsLeft(a)
   const isPro = a.category === 'professional'

@@ -7,7 +7,7 @@
 .sidebar {
   position: sticky; top: 16px; flex: none;
   width: 268px; height: calc(100vh - 32px); margin: 16px 0 16px 16px;
-  background: var(--surface); border: 1.5px solid var(--outline); border-radius: 26px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
   padding: 22px 18px; display: flex; flex-direction: column; gap: 22px;
   box-shadow: var(--shadow);
 }
@@ -16,7 +16,7 @@
 
 .user-card {
   display: flex; align-items: center; gap: 12px; padding: 12px; width: 100%;
-  background: var(--surface); border: 1.5px solid var(--outline); border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
   font: inherit; color: inherit; text-align: left; cursor: pointer;
 }
 .user-card:hover { background: var(--surface-2); }
@@ -34,7 +34,7 @@
 .side-link:hover { background: var(--surface-2); }
 .side-link:not(.active):hover { transform: translateX(2px); }
 .side-link.active {
-  background: var(--yellow); border-color: var(--outline);
+  background: var(--yellow); border-color: var(--line-strong);
   box-shadow: 0 8px 18px rgba(246, 213, 106, 0.55);
 }
 .side-signout { padding: 14px; border-radius: 14px; }

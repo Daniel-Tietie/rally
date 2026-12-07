@@ -71,7 +71,7 @@ export default function ExplorePage({ session, data, openEvent, navigate }) {
 
       <section className="section">
         <div className="section-head">
-          <h2>All Category</h2>
+          <h2>Browse by sport</h2>
           <div className="segmented">
             {[['', 'All'], ['casual', 'Casual'], ['professional', 'Pro']].map(([v, label]) => (
               <button key={v} className={category === v ? 'active' : ''} onClick={() => setCategory(v)}>{label}</button>
