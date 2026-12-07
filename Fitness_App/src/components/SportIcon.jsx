@@ -43,7 +43,7 @@ const SPORTS = {
   'ultimate frisbee': 'frisbee', 'disc golf': 'frisbee',
   baseball: 'baseball', softball: 'baseball', cricket: 'cricket',
   'ice skating': 'iceskate', skiing: 'ski', kayaking: 'kayak', rowing: 'row',
-  skateboarding: 'skate', 'martial arts': 'martial', 'gym workout': 'gym', bowling: 'bowling',
+  skateboarding: 'skate', 'martial arts': 'martial', 'gym workout': 'gym', bowling: 'bowling', boxing: 'boxing', dance: 'dance',
 }
 
 const iconFor = (name = '') => SPORTS[name.toLowerCase()]
