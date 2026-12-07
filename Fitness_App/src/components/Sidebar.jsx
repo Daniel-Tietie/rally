@@ -3,6 +3,7 @@ import { Avatar } from './Avatar'
 import { APP_NAME } from '../utils/constants'
 import { signOut } from '../services/authService'
 import '../styles/layout.css'
+import BrandMark from './BrandMark'
 
 const NAV = [
   { id: 'explore', label: 'Explore', icon: 'compass' },
@@ -25,7 +26,7 @@ export default function Sidebar({ user, active, onNavigate, open, onClose, badge
       <aside className={`sidebar ${open ? 'open' : ''}`}>
         <div className="sidebar-top">
           <button type="button" className="brand brand-home" onClick={() => onNavigate('explore')} aria-label="Go to Explore">
-            <span className="brand-mark"><Icon name="zap" size="1.1em" /></span>
+            <span className="brand-mark"><BrandMark /></span>
             {APP_NAME}
           </button>
           <button className="icon-btn icon-btn-orange drawer-close" onClick={onClose} aria-label="Close menu">

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Icon from '../components/Icon'
 import FitnessSummary from '../components/FitnessSummary'
 import '../styles/watch.css'
+import BrandMark from '../components/BrandMark'
 
 /**
  * Smartwatch pairing (DEMO: simulated, no real Bluetooth).
@@ -185,7 +186,7 @@ function WatchArt({ step, code, bpm }) {
         <div className="watch-screen">
           {step === 'idle' && (
             <>
-              <span className="ws-logo"><Icon name="zap" size="1em" /></span>
+              <span className="ws-logo"><BrandMark size="1em" /></span>
               <span className="ws-title">Rally</span>
               <span className="ws-sub">Not paired</span>
             </>

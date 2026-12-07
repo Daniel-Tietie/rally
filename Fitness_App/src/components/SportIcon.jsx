@@ -1,5 +1,7 @@
-// sport icons, line style to match the sidebar icons
-// paths are from tabler icons (MIT license, tabler.io/icons)
+// sport icons, filled action shapes with old line icons as fallback
+import SHAPES from './sportShapes'
+
+// line paths are from tabler icons (MIT license, tabler.io/icons), only used as fallback now
 const PATHS = {
   'bike': ["M2 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0", "M16 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0", "M12 19v-4l-3 -3l5 -4l2 3h3", "M13.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"],
   'run': ["M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M4 17l5 1l.75 -1.5", "M15 21v-4l-4 -3l1 -6", "M7 12v-3l5 -1l3 3l3 1"],
@@ -30,19 +32,18 @@ const PATHS = {
   'map-pin': ["M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0", "M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0"],
 }
 
-// sport name -> icon, sports with no good icon fall back to their first letter
+// sport name -> filled action icon (people playing where possible)
 const SPORTS = {
-  cycling: 'bike', running: 'run', 'trail running': 'run', hiking: 'trekking', walking: 'walk',
-  basketball: 'ball-basketball', tennis: 'ball-tennis', squash: 'ball-tennis',
-  football: 'ball-football', soccer: 'ball-football',
-  'flag football': 'ball-american-football', rugby: 'ball-american-football',
-  volleyball: 'ball-volleyball', spikeball: 'ball-volleyball',
-  swimming: 'swimming', yoga: 'yoga', climbing: 'mountain',
-  pickleball: 'ping-pong', 'table tennis': 'ping-pong', golf: 'golf',
-  'ultimate frisbee': 'disc', 'disc golf': 'disc-golf',
-  baseball: 'ball-baseball', softball: 'ball-baseball', cricket: 'cricket',
-  'ice skating': 'ice-skating', skiing: 'ski-jumping', kayaking: 'kayak', rowing: 'kayak',
-  skateboarding: 'skateboarding', 'martial arts': 'karate', 'gym workout': 'barbell', bowling: 'bowling',
+  cycling: 'bike', running: 'run', 'trail running': 'run', hiking: 'hike', walking: 'walk',
+  basketball: 'basket', tennis: 'tennis', squash: 'tennis', badminton: 'badminton',
+  football: 'soccer', soccer: 'soccer', 'flag football': 'football', rugby: 'rugby',
+  volleyball: 'volley', spikeball: 'volley', handball: 'handball',
+  swimming: 'swim', yoga: 'yoga', climbing: 'climb', hockey: 'hockey', 'ice hockey': 'hockey',
+  pickleball: 'paddle', 'table tennis': 'paddle', golf: 'golf',
+  'ultimate frisbee': 'frisbee', 'disc golf': 'frisbee',
+  baseball: 'baseball', softball: 'baseball', cricket: 'cricket',
+  'ice skating': 'iceskate', skiing: 'ski', kayaking: 'kayak', rowing: 'row',
+  skateboarding: 'skate', 'martial arts': 'martial', 'gym workout': 'gym', bowling: 'bowling',
 }
 
 const iconFor = (name = '') => SPORTS[name.toLowerCase()]
@@ -50,7 +51,12 @@ const iconFor = (name = '') => SPORTS[name.toLowerCase()]
 // sized in em so it scales with the font-size the old emoji used
 export default function SportIcon({ name, icon, size = '1em' }) {
   const key = icon || iconFor(name)
-  if (!key) return <span className="sport-letter">{(name || '?').charAt(0).toUpperCase()}</span>
+  if (SHAPES[key]) {
+    const [vb, inner] = SHAPES[key]
+    return <svg className="sport-icon" width={size} height={size} viewBox={vb} fill="currentColor" aria-hidden="true"
+      dangerouslySetInnerHTML={{ __html: inner }} />
+  }
+  if (!PATHS[key]) return <span className="sport-letter">{(name || '?').charAt(0).toUpperCase()}</span>
   return (
     <svg className="sport-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -62,7 +68,11 @@ export default function SportIcon({ name, icon, size = '1em' }) {
 // same icon as an html string, for leaflet map pins (they can't render react)
 export function sportSvg(name, icon) {
   const key = icon || iconFor(name)
-  if (!key) return `<b class="sport-letter">${(name || '?').charAt(0).toUpperCase()}</b>`
+  if (SHAPES[key]) {
+    const [vb, inner] = SHAPES[key]
+    return `<svg class="sport-icon" width="1em" height="1em" viewBox="${vb}" fill="currentColor">${inner}</svg>`
+  }
+  if (!PATHS[key]) return `<b class="sport-letter">${(name || '?').charAt(0).toUpperCase()}</b>`
   const paths = PATHS[key].map((d) => `<path d="${d}"/>`).join('')
   return `<svg class="sport-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`
 }
