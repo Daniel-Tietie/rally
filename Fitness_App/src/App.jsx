@@ -20,6 +20,7 @@ import WatchPage from './pages/WatchPage'
 import LiveSafetyPage from './pages/LiveSafetyPage'
 import { endEvent, extendEvent, fetchSafeCheckouts, recordSafety } from './services/safetyService'
 import { isNotOver } from './utils/constants'
+import './styles/polish.css'
 
 export default function App() {
   const { session, ready } = useSession()

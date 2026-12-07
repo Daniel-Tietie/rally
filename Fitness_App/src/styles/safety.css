@@ -20,7 +20,7 @@
 /* Dark monitoring card (like the reference) */
 .night-card {
   background: #15171c; color: #e8ebf2; border-radius: 24px; overflow: hidden;
-  border: 1.5px solid var(--outline); box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line); box-shadow: var(--shadow-lg);
 }
 .night-map { position: relative; }
 .live-map { height: 380px; width: 100%; background: #0f1115; z-index: 0; }
@@ -104,7 +104,7 @@
 .safety-bar {
   position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 700;
   display: flex; gap: 10px; width: min(520px, calc(100vw - 32px));
-  background: var(--surface); border: 1.5px solid var(--outline); border-radius: 22px; padding: 10px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 10px;
   box-shadow: var(--shadow-lg);
 }
 .safety-bar .btn { flex: 1; padding: 14px; font-size: 1rem; border-radius: 16px; }
@@ -144,7 +144,7 @@
 /* Event page entry point */
 .live-entry {
   display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px;
-  background: #15171c; color: #fff; border: 1.5px solid var(--outline);
+  background: #15171c; color: #fff; border: 1px solid var(--line);
 }
 .live-entry > div { flex: 1; min-width: 0; }
 .live-entry p { font-size: 0.82rem; color: #9aa3b5; }
@@ -173,7 +173,7 @@
 .safety-steps li { display: flex; gap: 12px; align-items: flex-start; }
 .safety-steps li > span {
   flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--yellow); border: 1.5px solid var(--outline); font-weight: 800; font-size: 0.85rem;
+  background: var(--yellow); border: 1px solid var(--line); font-weight: 800; font-size: 0.85rem;
 }
 .safety-steps p { color: var(--muted); font-size: 0.86rem; }
 .basic-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -183,7 +183,7 @@
 .basic-controls { display: flex; flex-direction: column; gap: 10px; }
 .basic-controls .night-ping { background: var(--surface-2); border-color: var(--border); }
 .basic-controls .night-ping p { color: var(--muted); }
-.basic-controls .btn-ghost-dark { color: var(--ink); border-color: var(--outline); }
+.basic-controls .btn-ghost-dark { color: var(--ink); border-color: var(--line-strong); }
 
 
 /* ---------- Group radar (replaces the street map) ---------- */

@@ -25,7 +25,7 @@
 /* Tile styles reused from the Explore page */
 .auth .tile {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  background: #fff; border: 1.5px solid var(--outline); border-radius: 18px; padding: 16px 8px 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 8px 12px;
 }
 .auth .tile strong { font-size: 0.85rem; margin-top: 6px; }
 .auth .tile small { color: var(--muted); font-size: 0.72rem; }

@@ -106,8 +106,8 @@ Rally covers the whole journey:
 
 1. **Install**
    ```bash
-   git clone https://github.com/Daniel-Tietie/MLH_Event_App.git
-   cd MLH_Event_App/Fitness_App
+   git clone https://github.com/Daniel-Tietie/rally.git
+   cd rally/Fitness_App
    npm install
    ```
 2. **Environment:** copy `.env.example` to `.env` and fill it in:
@@ -170,3 +170,9 @@ We want to be upfront about this:
 - **Daniel Tietie**
 
 Built at an MLH hackathon @UNB, September 2026.
+
+## Icon credits
+
+- Some sport icons are from [game-icons.net](https://game-icons.net) by Lorc, Delapouite and contributors, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- Other sport icons are from Google's [Material Design Icons](https://fonts.google.com/icons) (Apache 2.0)
+- Fallback line icons are from [Tabler Icons](https://tabler.io/icons) (MIT)

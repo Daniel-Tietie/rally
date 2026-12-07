@@ -30,7 +30,7 @@
 .place-search { display: flex; gap: 8px; align-items: center; }
 .place-search .icon-btn { width: 48px; height: 48px; }
 
-.picker { border: 1.5px solid var(--outline); border-radius: 18px; }
+.picker { border: 1px solid var(--line); border-radius: 18px; }
 .map-picker { height: 300px; cursor: crosshair; }
 
 @media (max-width: 520px) {

@@ -1,0 +1,36 @@
+/* event covers: soft gradient, centred sport icon, calendar date tile */
+.cover { position: relative; overflow: hidden; display: grid; place-items: center; }
+.cover-art { color: var(--ink); line-height: 0; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12)); }
+.cover-md { height: 116px; }
+.cover-md .cover-art { font-size: 2.8rem; }
+.cover-lg { height: 240px; border-radius: 22px; }
+.cover-lg .cover-art { font-size: 5.5rem; }
+.cover-date {
+  position: absolute; left: 14px; top: 14px; width: 46px; overflow: hidden; text-align: center;
+  background: #fff; color: var(--ink); border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.cover-date span {
+  display: block; padding: 2px 0; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #fff; background: var(--ink);
+}
+.cover-date strong { display: block; font-size: 1.3rem; font-weight: 800; line-height: 1.45; }
+.cover-lg .cover-date { left: 20px; top: 20px; width: 58px; border-radius: 12px; }
+.cover-lg .cover-date strong { font-size: 1.7rem; }
+.cover .tag-pro { position: absolute; top: 14px; right: 14px; }
+.cover-lg .hero-tags { left: 20px; top: auto; bottom: 18px; }
+.cover-lg .hero-status { right: 20px; top: 20px; }
+
+/* cards */
+.foryou-card { border-radius: 18px; box-shadow: var(--shadow); }
+.foryou-card:hover { box-shadow: 0 14px 34px rgba(22, 24, 29, 0.1); }
+.ecard-icon { border-radius: 12px; }
+
+.tile.active { background: var(--surface); border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+
+/* sidebar: quiet active state, yellow stays for the logo and main actions */
+.side-link.active { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: none; }
+.side-link.active .sport-icon, .side-link.active svg { color: #fff; }
+
+/* back button and tabs without the candy colours */
+.icon-btn-pink { background: var(--surface); }
+.icon-btn.icon-btn-pink { background: var(--surface); border-color: var(--line); }

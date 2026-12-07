@@ -8,10 +8,11 @@ import ChallengeBox from '../components/ChallengeBox'
 import { ReliabilityBadge, useReliability } from '../components/Reliability'
 import { JoinButton, JoinHint, RequestsPanel, WaitlistList } from '../components/JoinRequests'
 import { fetchWaitingCounts } from '../services/activityService'
+import Cover from '../components/Cover'
 import WeatherChip from '../components/WeatherChip'
 import { useFollowing } from '../hooks/useFollowing'
 import '../styles/features.css'
-import { activePeople, eventEnd, eventPhase, formatLong, formatTime, isTracked, SAFETY_OPENS_MIN, sportColors, sportIcon, spotsLeft, eligibilityTags, eventIcon } from '../utils/constants'
+import { activePeople, eventEnd, eventPhase, formatLong, formatTime, isTracked, SAFETY_OPENS_MIN, spotsLeft, eligibilityTags } from '../utils/constants'
 import '../styles/safety.css'
 import '../styles/detail.css'
 
@@ -64,7 +65,6 @@ export default function EventDetailPage({ session, navigate, event: a, data, act
 
   const userId = session.user.id
   const sport = a.sport?.name || 'Sport'
-  const [c1, c2] = sportColors(sport)
   const people = activePeople(a)
   const me = people.find((p) => p.user_id === userId)
   const isHost = a.host_id === userId
@@ -77,11 +77,7 @@ export default function EventDetailPage({ session, navigate, event: a, data, act
         <Icon name="back" />
       </button>
 
-      <div className="detail-hero">
-        <div className="hero-inner" style={{ background: `linear-gradient(135deg, ${c1}, ${c2})` }}>
-          <span className="hero-blob" style={{ background: c1 }} />
-        </div>
-        <span className="hero-emoji">{eventIcon(a)}</span>
+      <Cover activity={a} size="lg">
         <div className="hero-tags">
           <span className="tag tag-solid">{sport}</span>
           {a.category === 'professional' && <span className="tag tag-pro">PRO</span>}
@@ -91,7 +87,7 @@ export default function EventDetailPage({ session, navigate, event: a, data, act
         </div>
         <span className={`status status-${a.status} hero-status`}>{a.status}</span>
         {eventPhase(a) !== 'ended' && a.status !== 'cancelled' && <WeatherChip activity={a} />}
-      </div>
+      </Cover>
 
       <h1 className="detail-title">{a.title}</h1>
 

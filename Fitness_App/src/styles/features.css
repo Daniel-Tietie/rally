@@ -6,7 +6,7 @@
 }
 .foryou-card {
   scroll-snap-align: start; cursor: pointer; overflow: hidden;
-  background: var(--surface); border: 1.5px solid var(--outline); border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
   display: flex; flex-direction: column; transition: transform 0.15s, box-shadow 0.15s;
 }
 .foryou-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
@@ -23,7 +23,7 @@
 
 .foryou-empty {
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 18px;
-  background: var(--yellow-soft); border: 1.5px solid var(--outline); border-radius: 18px;
+  background: var(--yellow-soft); border: 1px solid var(--line); border-radius: 18px;
 }
 .foryou-empty > div { flex: 1; min-width: 220px; }
 .foryou-empty p { color: #5a5f70; font-size: 0.88rem; }
@@ -41,7 +41,7 @@
 
 .comment-box { display: flex; flex-direction: column; gap: 8px; }
 .photo-btn { width: 48px; height: 48px; font-size: 1.2rem; flex: none; }
-.photo-preview { position: relative; width: 110px; height: 110px; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--outline); }
+.photo-preview { position: relative; width: 110px; height: 110px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
 .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
 .photo-preview button {
   position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%;
@@ -95,7 +95,7 @@
 /* ---------- Team challenge ---------- */
 .challenge { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; }
 .challenge.open { background: #dff4ff; border: 1.5px dashed #1f6fa8; }
-.challenge.accepted { background: var(--surface); border: 1.5px solid var(--outline); align-items: center; }
+.challenge.accepted { background: var(--surface); border: 1px solid var(--line); align-items: center; }
 .challenge-icon { font-size: 1.6rem; flex: none; }
 .challenge > div { flex: 1; min-width: 0; }
 .challenge p { font-size: 0.86rem; color: var(--muted); }

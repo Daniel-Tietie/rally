@@ -2,14 +2,14 @@ import { useState } from 'react'
 import { signIn, signUp } from '../services/authService'
 import { APP_NAME, TAGLINE, GENDER_OPTIONS, adultCutoff } from '../utils/constants'
 import SportIcon from '../components/SportIcon'
-import Icon from '../components/Icon'
 import '../styles/auth.css'
+import BrandMark from '../components/BrandMark'
 
 const SHOWCASE = [
-  { name: 'Cycling', count: '12 rides', a: '#fde9a9', b: '#cfdcff' },
-  { name: 'Basketball', count: '8 games', a: '#f8cfdc', b: '#fde0c8' },
-  { name: 'Hiking', count: '5 trails', a: '#cdeedd', b: '#cfdcff' },
-  { name: 'Tennis', count: '9 matches', a: '#dcd3ff', b: '#f8cfdc' },
+  { name: 'Volleyball', count: 'Pickup games', a: '#fde9a9', b: '#cfdcff' },
+  { name: 'Basketball', count: 'Full court runs', a: '#f8cfdc', b: '#fde0c8' },
+  { name: 'Running', count: 'Group runs', a: '#cdeedd', b: '#cfdcff' },
+  { name: 'Soccer', count: 'Indoor games', a: '#dcd3ff', b: '#f8cfdc' },
 ]
 
 export default function AuthPage() {
@@ -40,12 +40,12 @@ export default function AuthPage() {
     <div className="auth">
       <section className="auth-hero">
         <div className="brand brand-lg">
-          <span className="brand-mark"><Icon name="zap" size="1.1em" /></span>
+          <span className="brand-mark"><BrandMark /></span>
           {APP_NAME}
         </div>
         <h1>{TAGLINE}</h1>
         <p className="auth-sub">
-          Find people nearby to run, ride, and play with, whether you're a weekend jogger or an ex-D1 athlete.
+          Find people nearby to run, ride, and play with, whether you're new to a sport or played varsity.
         </p>
 
         <div className="showcase">

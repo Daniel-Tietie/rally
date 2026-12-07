@@ -1,8 +1,9 @@
+import Cover from './Cover'
 import { useMemo } from 'react'
 import Icon from './Icon'
 import { AvatarStack } from './Avatar'
 import { useFollowing } from '../hooks/useFollowing'
-import { activePeople, formatDate, formatTime, isNotOver, sportColors, sportIcon, spotsLeft, eventIcon } from '../utils/constants'
+import { activePeople, formatDate, formatTime, isNotOver, spotsLeft } from '../utils/constants'
 
 // Explore: upcoming events that people you follow are hosting or have joined
 export default function FriendsGoing({ session, activities, openEvent }) {
@@ -41,15 +42,13 @@ export default function FriendsGoing({ session, activities, openEvent }) {
       </div>
       <div className="foryou-row">
         {events.map((a) => {
-          const [c1, c2] = sportColors(a.sport?.name)
           const left = spotsLeft(a)
           return (
             <article key={a.id} className="foryou-card" onClick={() => openEvent(a.id)} role="button" tabIndex={0}
               onKeyDown={(e) => e.key === 'Enter' && openEvent(a.id)}>
-              <div className="foryou-top" style={{ background: `linear-gradient(135deg, ${c1}, ${c2})` }}>
-                <span className="foryou-emoji">{eventIcon(a)}</span>
+              <Cover activity={a}>
                 {a.category === 'professional' && <span className="tag tag-pro">PRO</span>}
-              </div>
+              </Cover>
               <div className="foryou-body">
                 <h3>{a.title}</h3>
                 <p className="muted small"><Icon name="calendar" size={13} /> {formatDate(a.starts_at)} · {formatTime(a.starts_at)}</p>
