@@ -1,10 +1,11 @@
-import { eventIcon, sportTone } from '../utils/constants'
+import { eventIcon, sportColors } from '../utils/constants'
 
-// coloured event cover with a calendar date tile, used on cards and the event page
+// soft event cover with a calendar date tile, used on cards and the event page
 export default function Cover({ activity: a, size = 'md', children }) {
+  const [c1, c2] = sportColors(a.sport?.name)
   const d = new Date(a.starts_at)
   return (
-    <div className={`cover cover-${size}`} style={{ background: sportTone(a.sport?.name) }}>
+    <div className={`cover cover-${size}`} style={{ background: `linear-gradient(135deg, ${c1}, ${c2})` }}>
       <span className="cover-art">{eventIcon(a)}</span>
       <div className="cover-date">
         <span>{d.toLocaleDateString('en-CA', { month: 'short' }).replace('.', '')}</span>

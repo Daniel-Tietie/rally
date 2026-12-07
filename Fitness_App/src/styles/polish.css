@@ -1,14 +1,13 @@
-/* event covers: solid sport colour, big faded icon, calendar date tile */
-.cover { position: relative; overflow: hidden; color: #fff; isolation: isolate; }
-.cover-art { position: absolute; z-index: -1; color: #fff; opacity: 0.2; line-height: 0; }
-.cover-art .sport-icon { stroke-width: 1.3; }
+/* event covers: soft gradient, centred sport icon, calendar date tile */
+.cover { position: relative; overflow: hidden; display: grid; place-items: center; }
+.cover-art { color: var(--ink); line-height: 0; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12)); }
 .cover-md { height: 116px; }
-.cover-md .cover-art { font-size: 150px; right: -18px; bottom: -46px; }
-.cover-lg { height: 250px; border-radius: 22px; }
-.cover-lg .cover-art { font-size: 330px; right: 4%; bottom: -110px; }
+.cover-md .cover-art { font-size: 2.8rem; }
+.cover-lg { height: 240px; border-radius: 22px; }
+.cover-lg .cover-art { font-size: 5.5rem; }
 .cover-date {
   position: absolute; left: 14px; top: 14px; width: 46px; overflow: hidden; text-align: center;
-  background: #fff; color: var(--ink); border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  background: #fff; color: var(--ink); border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 .cover-date span {
   display: block; padding: 2px 0; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em;
@@ -20,19 +19,12 @@
 .cover .tag-pro { position: absolute; top: 14px; right: 14px; }
 .cover-lg .hero-tags { left: 20px; top: auto; bottom: 18px; }
 .cover-lg .hero-status { right: 20px; top: 20px; }
-.cover-lg .tag-solid { background: #fff; color: var(--ink); }
 
 /* cards */
 .foryou-card { border-radius: 18px; box-shadow: var(--shadow); }
 .foryou-card:hover { box-shadow: 0 14px 34px rgba(22, 24, 29, 0.1); }
-.ecard-icon { color: #fff; border-radius: 12px; }
+.ecard-icon { border-radius: 12px; }
 
-/* sport filter tiles: one solid swatch instead of pastel blobs */
-.tile { border-radius: 16px; padding: 16px 10px 12px; }
-.tile-art {
-  width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
-  color: #fff; font-size: 1.6rem;
-}
 .tile.active { background: var(--surface); border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 
 /* sidebar: quiet active state, yellow stays for the logo and main actions */
